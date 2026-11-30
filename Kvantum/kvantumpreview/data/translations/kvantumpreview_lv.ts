@@ -610,7 +610,7 @@ izvēles rūtiņa</translation>
     <message>
         <location filename="../../KvantumPreviewBase.ui" line="2987"/>
         <source>&amp;File</source>
-        <translation>&amp;Fails</translation>
+        <translation>&amp;Datne</translation>
     </message>
     <message>
         <location filename="../../KvantumPreviewBase.ui" line="2991"/>
