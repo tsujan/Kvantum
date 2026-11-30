@@ -93,7 +93,7 @@ iestatījumus.
     <message>
         <location filename="../../kvantummanager.ui" line="326"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Revert to the default (root) settings of this theme!&lt;/p&gt;&lt;p&gt;When clicked and confirmed, all changes to the configuration will be lost but the probable customized SVG file will remain intact.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atjaunot šī motīva noklusējuma (saknes) iestatījumus!&lt;/p&gt;&lt;p&gt;Noklikšķinot un apstiprinot, visas konfigurācijas izmaiņas tiks zaudētas, taču iespējamais pielāgotais SVG fails paliks neskarts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atjaunot šī motīva noklusējuma (saknes) iestatījumus!&lt;/p&gt;&lt;p&gt;Noklikšķinot un apstiprinot, visas konfigurācijas izmaiņas tiks zaudētas, taču iespējamā pielāgotā SVG datne paliks neskarts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="329"/>
@@ -465,7 +465,7 @@ vai izrakstoties un piesakoties vēlreiz.</translation>
     <message>
         <location filename="../../kvantummanager.ui" line="792"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, menus, tooltips and windows will not have translucency or shadow.&lt;/p&gt;&lt;p&gt;When unchecked, translucency and shadow will be available if there are appropriate elements in the theme&apos;s SVG file.&lt;/p&gt;&lt;p&gt;If this is disabled, see Miscellaneous → Respect current DE if possible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ja atzīmēts, izvēlnēm, paskaidrēm un logiem nebūs caurspīdīguma vai ēnas.&lt;/p&gt;&lt;p&gt;Ja nav atzīmēts, caurspīdīgums un ēna būs pieejami, ja motīva SVG failā ir atbilstoši elementi.&lt;/p&gt;&lt;p&gt;Ja tas ir atspējots, skatiet Dažādi → Ievērot pašreizējo darbvirsmas vidi, ja iespējams.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ja atzīmēts, izvēlnēm, paskaidrēm un logiem nebūs caurspīdīguma vai ēnas.&lt;/p&gt;&lt;p&gt;Ja nav atzīmēts, caurspīdīgums un ēna būs pieejami, ja motīva SVG datnē ir atbilstoši elementi.&lt;/p&gt;&lt;p&gt;Ja tas ir atspējots, skatiet Dažādi → Ievērot pašreizējo darbvirsmas vidi, ja iespējams.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="795"/>
@@ -1092,7 +1092,7 @@ whose windows should not be translucent.
 
 (Some apps, like video players, may have
 problems with translucency!)</source>
-        <translation>Ar komatiem atdalīts izpildāmo failu saraksts,
+        <translation>Ar komatiem atdalīts izpildāmo datņu saraksts,
 kuru logiem nav jābūt caurspīdīgiem.
 
 (Dažām lietotnēm, piemēram, video atskaņotājiem,
@@ -1239,12 +1239,12 @@ starp rīkjoslas atdalītājiem.</translation>
     <message>
         <location filename="../../kvantummanager.ui" line="1801"/>
         <source>If unchecked, shortcuts will not be underlined at all.</source>
-        <translation>Ja nav atzīmēts, īsinājumtaustiņi netiks pasvītroti nemaz.</translation>
+        <translation>Ja nav atzīmēts, saīsnes netiks pasvītrotas nemaz.</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="1804"/>
         <source>Underline shortcuts with Alt</source>
-        <translation>Pasvītrot īsinājumtaustiņus ar Alt</translation>
+        <translation>Pasvītrot saīsnes ar Alt</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="1691"/>
@@ -1411,7 +1411,7 @@ nospiešanas nospiežot taustiņu Ctrl.</translation>
     <message>
         <location filename="../../kvantummanager.ui" line="2055"/>
         <source>&lt;center&gt;Here you could assign themes to specific applications.&lt;/center&gt;&lt;br&gt;&lt;center&gt;For each theme, you could add a comma-separated list of executables whose applications should use that theme instead of the active theme. After doing so for all of your chosen themes, save the result by clicking on the &lt;i&gt;Save&lt;/i&gt; button!&lt;/center&gt;</source>
-        <translation>&lt;center&gt;Šeit varat piešķirt motīvus konkrētām lietotnēm.&lt;/center&gt;&lt;br&gt;&lt;center&gt;Katram motīvam varat pievienot ar komatiem atdalītu izpildāmo failu sarakstu, kuru lietotnēm aktīvā motīva vietā jāizmanto šis motīvs. Kad tas izdarīts visiem izvēlētajiem motīviem, saglabājiet rezultātu, noklikšķinot uz pogas &lt;i&gt;Saglabāt&lt;/i&gt;!&lt;/center&gt;</translation>
+        <translation>&lt;center&gt;Šeit varat piešķirt motīvus konkrētām lietotnēm.&lt;/center&gt;&lt;br&gt;&lt;center&gt;Katram motīvam varat pievienot ar komatiem atdalītu izpildāmo datņu sarakstu, kuru lietotnēm aktīvā motīva vietā jāizmanto šis motīvs. Kad tas izdarīts visiem izvēlētajiem motīviem, saglabājiet rezultātu, noklikšķinot uz pogas &lt;i&gt;Saglabāt&lt;/i&gt;!&lt;/center&gt;</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="2090"/>
@@ -1427,7 +1427,7 @@ nospiešanas nospiežot taustiņu Ctrl.</translation>
         <location filename="../../kvantummanager.ui" line="2135"/>
         <source>Each executable name can be either a
 simple string or a regular expression.</source>
-        <translation>Katrs izpildāmā faila nosaukums var būt
+        <translation>Katrs izpildāmās datnes nosaukums var būt
 vienkārša virkne vai regulārā izteiksme.</translation>
     </message>
     <message>
@@ -1635,7 +1635,7 @@ vai atjaunināt tā priekšskatījumu.</translation>
     <message>
         <location filename="../../KvantumManager.cpp" line="530"/>
         <source>This file cannot be removed:</source>
-        <translation>Šo failu nevar noņemt:</translation>
+        <translation>Šo datni nevar noņemt:</translation>
     </message>
     <message>
         <location filename="../../KvantumManager.cpp" line="549"/>
@@ -1724,13 +1724,13 @@ vai atjaunināt tā priekšskatījumu.</translation>
         <location filename="../../KvantumManager.cpp" line="1435"/>
         <location filename="../../KvantumManager.cpp" line="1455"/>
         <source>These are the settings that can be safely changed.&lt;br&gt;For the others, click &lt;i&gt;Save&lt;/i&gt; and then edit this file:</source>
-        <translation>Šos iestatījumus var droši mainīt.&lt;br&gt;Citiem noklikšķiniet uz &lt;i&gt;Saglabāt&lt;/i&gt; un pēc tam rediģējiet šo failu:</translation>
+        <translation>Šos iestatījumus var droši mainīt.&lt;br&gt;Citiem noklikšķiniet uz &lt;i&gt;Saglabāt&lt;/i&gt; un pēc tam rediģējiet šo datni:</translation>
     </message>
     <message>
         <location filename="../../KvantumManager.cpp" line="1451"/>
         <location filename="../../KvantumManager.cpp" line="2727"/>
         <source>These are the settings that can be safely changed.&lt;br&gt;For the others, edit this file:</source>
-        <translation>Šos iestatījumus var droši mainīt.&lt;br&gt;Citiem rediģējiet šo failu:</translation>
+        <translation>Šos iestatījumus var droši mainīt.&lt;br&gt;Citiem rediģējiet šo datni:</translation>
     </message>
     <message>
         <location filename="../../KvantumManager.cpp" line="1853"/>
