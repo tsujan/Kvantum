@@ -515,6 +515,17 @@ scrollable_menu                   true/false          Should big menus be scroll
 menu_separator_height             Integer             The height of menu separators. 10 by
                                                       default and always between 1 and 16 px.
 
+menu_hmargin                      Integer             The room between the left and right edges of a
+menu_vmargin                      Integer             menu and its items (horizontal, vertical), shadow
+                                                      not included. By default, it is the size of the
+                                                      frame of the Menu section (frame.left, frame.top...),
+                                                      which is also the size of the pieces the menu is
+                                                      drawn with, so that the corners of a menu cannot be
+                                                      rounder than the room of its items. With these keys,
+                                                      the frame can be as large as the corners need, and the
+                                                      items as close to the edge as wanted. They cannot be
+                                                      greater than 64px.
+
 submenu_overlap                   Integer             The horizontal overlap between a
                                                       submenu and its parent menu. The
                                                       default is 0. It cannot be greater than

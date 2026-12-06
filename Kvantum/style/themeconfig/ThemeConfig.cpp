@@ -869,6 +869,14 @@ theme_spec ThemeConfig::getThemeSpec()
   if (v.isValid()) // -1 by default
     r.submenu_overlap = qMin(qMax(v.toInt(),0),16);
 
+  v = getValue(KSL("General"),KSL("menu_hmargin"));
+  if (v.isValid()) // -1 (the size of the frame) by default
+    r.menu_hmargin = qMin(qMax(v.toInt(),0),64);
+
+  v = getValue(KSL("General"),KSL("menu_vmargin"));
+  if (v.isValid())
+    r.menu_vmargin = qMin(qMax(v.toInt(),0),64);
+
   v = getValue(KSL("General"),KSL("submenu_delay"));
   if (v.isValid()) // 250 by default
     r.submenu_delay = qMin(qMax(v.toInt(),-1),1000);

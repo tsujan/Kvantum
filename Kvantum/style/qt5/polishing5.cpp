@@ -411,7 +411,7 @@ void Style::polish(QWidget *widget)
               if (blurHelper_ == nullptr)
               {
                 if (tspec_now.menu_shadow_depth > 0)
-                  getShadow(QStringLiteral("Menu"), getMenuMargin(true), getMenuMargin(false));
+                  getShadow(QStringLiteral("Menu"), getMenuFrameSize(true), getMenuFrameSize(false), getMenuMargin(true));
                 if (tspec_now.tooltip_shadow_depth > 0)
                 {
                   const frame_spec fspec = getFrameSpec(QStringLiteral("ToolTip"));
@@ -922,7 +922,7 @@ void Style::polish(QWidget *widget)
     if (tspec_now.composite)
     {
       if (tspec_now.menu_shadow_depth > 0)
-        getShadow(QStringLiteral("Menu"), getMenuMargin(true), getMenuMargin(false));
+        getShadow(QStringLiteral("Menu"), getMenuFrameSize(true), getMenuFrameSize(false), getMenuMargin(true));
       if (qobject_cast<QMenu*>(widget))
       {
         /* On the one hand, RTL submenus aren't positioned correctly by Qt and, since

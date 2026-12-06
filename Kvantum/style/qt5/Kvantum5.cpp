@@ -352,7 +352,7 @@ Style::Style(bool useDark) : QCommonStyle()
   if (tspec_.blurring)
   {
     if (tspec_.menu_shadow_depth > 0)
-      getShadow(QStringLiteral("Menu"), getMenuMargin(true), getMenuMargin(false));
+      getShadow(QStringLiteral("Menu"), getMenuFrameSize(true), getMenuFrameSize(false), getMenuMargin(true));
     if (tspec_.tooltip_shadow_depth > 0)
     {
       const frame_spec fspec = getFrameSpec(QStringLiteral("ToolTip"));
@@ -869,6 +869,8 @@ void Style::setAnimationOpacityOut()
   }
 }
 
+/* The room between the edge of a menu and its items (the key menu_hmargin or menu_vmargin of the theme,
+   by default the size of the frame of the menu), shadow included. */
 int Style::getMenuMargin(bool horiz) const
 {
   int margin = 0;
@@ -877,16 +879,39 @@ int Style::getMenuMargin(bool horiz) const
   if (!horiz || !(tspec_.spread_menuitems
                   && (tspec_.shadowless_popup || noComposite_ || !tspec_now.composite)))
   {
-    const frame_spec fspec = getFrameSpec(QStringLiteral("Menu"));
-    margin = horiz ? qMax(fspec.left,fspec.right) : qMax(fspec.top,fspec.bottom);
+    const int set = horiz ? tspec_.menu_hmargin : tspec_.menu_vmargin;
+    if (set >= 0)
+      margin = set;
+    else
+    {
+      const frame_spec fspec = getFrameSpec(QStringLiteral("Menu"));
+      margin = horiz ? qMax(fspec.left,fspec.right) : qMax(fspec.top,fspec.bottom);
+    }
   }
   if (!tspec_.shadowless_popup && !noComposite_) // used without compositing at PM_SubMenuOverlap
     margin += tspec_now.menu_shadow_depth;
   return margin;
 }
 
+/* The size of the pieces a menu is drawn with (its frame, shadow included): the frame of the menu, whatever
+   the room left to its items. It is what the hints of the menu's shadow are relative to. */
+int Style::getMenuFrameSize(bool horiz) const
+{
+  int size = 0;
+  theme_spec tspec_now = settings_->getCompositeSpec();
+  if (!horiz || !(tspec_.spread_menuitems
+                  && (tspec_.shadowless_popup || noComposite_ || !tspec_now.composite)))
+  {
+    const frame_spec fspec = getFrameSpec(QStringLiteral("Menu"));
+    size = horiz ? qMax(fspec.left,fspec.right) : qMax(fspec.top,fspec.bottom);
+  }
+  if (!tspec_.shadowless_popup && !noComposite_)
+    size += tspec_now.menu_shadow_depth;
+  return size;
+}
+
 // Should be called only when compositing is available.
-void Style::getShadow(const QString &widgetName, int thicknessH, int thicknessV)
+void Style::getShadow(const QString &widgetName, int thicknessH, int thicknessV, int spreadH)
 {
   if (widgetName == "Menu")
   {
@@ -949,13 +974,74 @@ void Style::getShadow(const QString &widgetName, int thicknessH, int thicknessV)
     realMenuShadow_ = shadow; // don't lose the real info
     if (tspec_.spread_menuitems)
     {
-      shadow[0] = shadow[2] = thicknessH;
-      menuShadow_[0] = menuShadow_[2] = static_cast<qreal>(thicknessH);
+      /* the room of the items, which the frame size is when the theme sets no margin */
+      const int spread = spreadH >= 0 ? spreadH : thicknessH;
+      shadow[0] = shadow[2] = spread;
+      menuShadow_[0] = menuShadow_[2] = static_cast<qreal>(spread);
     }
     setProperty("menu_shadow", QVariant::fromValue(shadow));
   }
   else
     tooltipShadow_ = s;
+}
+
+/* Margins of a menu, [room of the items: horizontal, vertical, size of the frame: horizontal, vertical],
+   the shadow depth included. The room of the items is the menu_hmargin and menu_vmargin of the theme, the size of
+   the frame when they are not set. `decided` tells whether it is known if the menu has a shadow. */
+QList<int> Style::menuMetrics(const QStyleOption *option, const QWidget *widget, bool *decided) const
+{
+  //if (isLibreoffice_) return QCommonStyle::pixelMetric(metric,option,widget);
+  const frame_spec fspec = getFrameSpec(QStringLiteral("Menu"));
+  int fv = qMax(fspec.top,fspec.bottom);
+  int v = tspec_.menu_vmargin >= 0 ? tspec_.menu_vmargin : fv;
+  int fh = 0, h = 0;
+  theme_spec tspec_now = settings_->getCompositeSpec();
+  bool shadowDecided(tspec_.shadowless_popup || noComposite_ || !tspec_now.composite);
+  if (!(tspec_.spread_menuitems && shadowDecided))
+  { // this condition was used in getMenuMargin()
+    fh = qMax(fspec.left,fspec.right);
+    h = tspec_.menu_hmargin >= 0 ? tspec_.menu_hmargin : fh;
+    if (!shadowDecided
+        && widget
+        && translucentWidgets_.contains(widget) // combo menus are included
+        /* detached menus may come here because of setSurfaceFormat() */
+        && !widget->testAttribute(Qt::WA_X11NetWmWindowTypeMenu))
+    {
+      const int depth = tspec_now.menu_shadow_depth;
+      v += depth; h += depth; fv += depth; fh += depth;
+      shadowDecided = true;
+    }
+  }
+  /* a margin > 2px could create ugly corners without compositing */
+  if ((!widget && option) // QML menus (see PE_PanelMenu)
+     )
+  {
+    v = qMin(2,v);
+    fv = qMin(2,fv);
+    if (tspec_.spread_menuitems)
+      h = fh = 0;
+    else
+    {
+      h = qMin(2,h);
+      fh = qMin(2,fh);
+    }
+  }
+  if (decided)
+    *decided = shadowDecided;
+  return QList<int>() << h << v << fh << fv;
+}
+
+/* The size of the frame pieces of the menu being drawn (see PE_PanelMenu), whatever the room left to its items. */
+int Style::menuFrameMetric(bool horiz, const QStyleOption *option, const QWidget *widget) const
+{
+  if (widget && drawnMenus_.contains(widget))
+  {
+    const QList<int> l = drawnMenus_.value(widget);
+    if (l.size() >= 4)
+      return horiz ? l.at(2) : l.at(3);
+  }
+  const QList<int> m = menuMetrics(option, widget, nullptr);
+  return horiz ? m.at(2) : m.at(3);
 }
 
 // also checks for NULL widgets
@@ -3111,9 +3197,9 @@ void Style::drawPrimitive(QStyle::PrimitiveElement element,
       }
       else
       {
-        fspec.left = fspec.right = pixelMetric(PM_MenuHMargin,option,widget);
+        fspec.left = fspec.right = menuFrameMetric(true,option,widget);
       }
-      fspec.top = fspec.bottom = pixelMetric(PM_MenuVMargin,option,widget);
+      fspec.top = fspec.bottom = menuFrameMetric(false,option,widget);
 
       if (!tspec_.shadowless_popup
           && isTranslucent && tspec_now.menu_shadow_depth > 0
@@ -3121,7 +3207,9 @@ void Style::drawPrimitive(QStyle::PrimitiveElement element,
           && menuShadow_.count() == 4)
       {
         if (tspec_.spread_menuitems)
-          r.adjust(fspec.left-realMenuShadow_.at(0) , 0, -fspec.right+realMenuShadow_.at(2), 0);
+          /* the room of the items, not the size of the frame */
+          r.adjust(pixelMetric(PM_MenuHMargin,option,widget)-realMenuShadow_.at(0), 0,
+                   -pixelMetric(PM_MenuHMargin,option,widget)+realMenuShadow_.at(2), 0);
         if (tspec_.reduce_menu_opacity > 0)
         {
           QRect R = r;
@@ -3254,7 +3342,7 @@ void Style::drawPrimitive(QStyle::PrimitiveElement element,
           frame_spec fspec = getFrameSpec(group);
           fspec.expansion = 0;
           const interior_spec ispec = getInteriorSpec(group);
-          fspec.top = fspec.bottom = pixelMetric(PM_MenuVMargin,option,widget);
+          fspec.top = fspec.bottom = menuFrameMetric(false,option,widget);
           QRect r = option->rect;
           theme_spec tspec_now = settings_->getCompositeSpec();
           bool isTranslucent(!noComposite_ && widget && translucentWidgets_.contains(widget)
@@ -3267,7 +3355,7 @@ void Style::drawPrimitive(QStyle::PrimitiveElement element,
           }
           else
           {
-            fspec.left = fspec.right = pixelMetric(PM_MenuHMargin,option,widget);
+            fspec.left = fspec.right = menuFrameMetric(true,option,widget);
           }
           if (!tspec_.shadowless_popup
               && isTranslucent && tspec_now.menu_shadow_depth > 0
@@ -3275,7 +3363,9 @@ void Style::drawPrimitive(QStyle::PrimitiveElement element,
               && menuShadow_.count() == 4)
           {
             if (tspec_.spread_menuitems)
-              r.adjust(fspec.left-realMenuShadow_.at(0) , 0, -fspec.right+realMenuShadow_.at(2), 0);
+              /* the room of the items, not the size of the frame */
+              r.adjust(pixelMetric(PM_MenuHMargin,option,widget)-realMenuShadow_.at(0), 0,
+                       -pixelMetric(PM_MenuHMargin,option,widget)+realMenuShadow_.at(2), 0);
             if (tspec_.reduce_menu_opacity > 0)
             {
               QRect R = r;
@@ -13096,7 +13186,7 @@ int Style::pixelMetric(QStyle::PixelMetric metric, const QStyleOption *option, c
       if (widget && drawnMenus_.contains(widget))
       {
         QList<int> l = drawnMenus_.value(widget);
-        if (l.size() >= 2)
+        if (l.size() >= 4)
         {
           if (metric == PM_MenuTearoffHeight)
             return l.at(1) + 8;
@@ -13107,42 +13197,14 @@ int Style::pixelMetric(QStyle::PixelMetric metric, const QStyleOption *option, c
         }
       }
 
-      //if (isLibreoffice_) return QCommonStyle::pixelMetric(metric,option,widget);
-      const frame_spec fspec = getFrameSpec(QStringLiteral("Menu"));
-      int v = qMax(fspec.top,fspec.bottom);
-      int h = 0;
-      theme_spec tspec_now = settings_->getCompositeSpec();
-      bool shadowDecided(tspec_.shadowless_popup || noComposite_ || !tspec_now.composite);
-      if (!(tspec_.spread_menuitems && shadowDecided))
-      { // this condition was used in getMenuMargin()
-        h = qMax(fspec.left,fspec.right);
-        if (!shadowDecided
-            && widget
-            && translucentWidgets_.contains(widget) // combo menus are included
-            /* detached menus may come here because of setSurfaceFormat() */
-            && !widget->testAttribute(Qt::WA_X11NetWmWindowTypeMenu))
-        {
-          v += tspec_now.menu_shadow_depth;
-          h += tspec_now.menu_shadow_depth;
-          shadowDecided = true;
-        }
-      }
-      /* a margin > 2px could create ugly corners without compositing */
-      if (/*!tspec_now.composite || isLibreoffice_
-          ||*/ (!widget && option) // QML menus (see PE_PanelMenu)
-          /*|| (qobject_cast<const QMenu*>(widget) && !translucentWidgets_.contains(widget))*/)
-      {
-        v = qMin(2,v);
-        if (tspec_.spread_menuitems)
-          h = 0;
-        else
-          h = qMin(2,h);
-      }
+      bool shadowDecided = false;
+      const QList<int> m = menuMetrics(option, widget, &shadowDecided);
+      const int h = m.at(0), v = m.at(1);
 
-      /* remember the margins if it's decided whether the menu has shadow or not */
+      /* remember the metrics if it's decided whether the menu has shadow or not */
       if (shadowDecided && widget && !drawnMenus_.contains(widget))
       {
-        drawnMenus_.insert(widget, QList<int>() << h << v);
+        drawnMenus_.insert(widget, m);
         connect(widget, &QObject::destroyed, this, [this, widget]() {
           drawnMenus_.remove(widget);
         });
@@ -16093,7 +16155,8 @@ QRect Style::subControlRect(QStyle::ComplexControl control,
           }
 
           fspec = getFrameSpec(QStringLiteral("Menu"));
-          space += 2*qMax(qMax(fspec.top,fspec.bottom), qMax(fspec.left,fspec.right))
+          space += 2*qMax(tspec_.menu_vmargin >= 0 ? tspec_.menu_vmargin : qMax(fspec.top,fspec.bottom),
+                          tspec_.menu_hmargin >= 0 ? tspec_.menu_hmargin : qMax(fspec.left,fspec.right))
                    + (!tspec_.shadowless_popup && !noComposite_
                         ? 2*settings_->getCompositeSpec().menu_shadow_depth
                         : 0)

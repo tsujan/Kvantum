@@ -141,6 +141,9 @@ typedef struct {
   bool spread_menuitems;
   /* overlap between a submenu and its parent */
   int submenu_overlap;
+  /* room between the edge of a menu and its items (-1: the size of the menu's frame) */
+  int menu_hmargin;
+  int menu_vmargin;
   /* milliseconds to wait before opening a submenu
      (-1 means no popup, 0 means immediately) */
   int submenu_delay;
@@ -511,6 +514,8 @@ static inline void default_theme_spec(theme_spec &tspec) {
   tspec.menu_blur_radius = 0;
   tspec.spread_menuitems = false;
   tspec.submenu_overlap = 0;
+  tspec.menu_hmargin = -1;
+  tspec.menu_vmargin = -1;
   tspec.submenu_delay = 250;
   tspec.tooltip_shadow_depth = 0;
   tspec.tooltip_blur_radius = 0;

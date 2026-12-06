@@ -332,8 +332,11 @@ class Style : public QCommonStyle {
 
     /* Get menu margins, including its shadow. */
     int getMenuMargin(bool horiz) const;
+    int getMenuFrameSize(bool horiz) const;
+    QList<int> menuMetrics(const QStyleOption *option, const QWidget *widget, bool *decided) const;
+    int menuFrameMetric(bool horiz, const QStyleOption *option, const QWidget *widget) const;
     /* Get pure shadow dimensions of menus/tooltips (when compositing is available). */
-    void getShadow(const QString &widgetName, int thicknessH, int thicknessV);
+    void getShadow(const QString &widgetName, int thicknessH, int thicknessV, int spreadH = -1);
     void getShadow(const QString &widgetName, int thickness) {
       getShadow(widgetName,thickness,thickness);
     }
