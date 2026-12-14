@@ -16106,7 +16106,7 @@ QRect Style::subControlRect(QStyle::ComplexControl control,
             return option->rect.adjusted(margin,0,0,0);
           return QRect(x + margin,
                        y,
-                       w - (sw + fspec.right) - (verticalIndicators ? 0 : sw),
+                       w - margin - (sw + fspec.right) - (verticalIndicators ? 0 : sw),
                        h);
         }
         case SC_SpinBoxUp :
