@@ -273,19 +273,19 @@ ar izcelšanas krāsu!</translation>
 when the opacity of disabled icons is not
 reduced by other means.</source>
         <translation>Noderīgi ar vienkrāsainu ikonu kopām un
-ja atspējoto ikonu necaurredzamība netiek
+ja atspējoto ikonu necaurspīdība netiek
 samazināta citādi.</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="694"/>
         <location filename="../../kvantummanager.ui" line="709"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Useful with monochrome icon sets and when the opacity of disabled icons is not reduced by other means.&lt;/p&gt;&lt;p&gt;KDE automatically reduces the opacity of disabled icons. Therefore, this option might be useful rather under other desktop environments.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Noderīgi ar vienkrāsainu ikonu kopām un ja atspējoto ikonu necaurredzamība netiek samazināta citādi.&lt;/p&gt;&lt;p&gt;KDE automātiski samazina atspējoto ikonu necaurredzamību. Tāpēc šī opcija var noderēt drīzāk citās darbvirsmas vidēs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Noderīgi ar vienkrāsainu ikonu kopām un ja atspējoto ikonu necaurspīdība netiek samazināta citādi.&lt;/p&gt;&lt;p&gt;KDE automātiski samazina atspējoto ikonu necaurspīdību. Tāpēc šī opcija var noderēt drīzāk citās darbvirsmas vidēs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="697"/>
         <source>Opacity of disabled icons:</source>
-        <translation>Atspējoto ikonu necaurredzamība:</translation>
+        <translation>Atspējoto ikonu necaurspīdība:</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="630"/>
@@ -326,19 +326,19 @@ izmēra maiņas turus.</translation>
     <message>
         <location filename="../../kvantummanager.ui" line="779"/>
         <source>Compositing &amp;&amp; General Look</source>
-        <translation>Kompozicionēšana un vispārējais izskats</translation>
+        <translation>Kompozitēšana un vispārējais izskats</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="978"/>
         <source>Has effect only when there is a translucent SVG background
 for windows or the window opacity is reduced (see below).</source>
         <translation>Darbojas tikai tad, ja logiem ir caurspīdīgs SVG fons
-vai loga necaurredzamība ir samazināta (skatīt zemāk).</translation>
+vai loga necaurspīdība ir samazināta (skatīt zemāk).</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="998"/>
         <source>Opaque apps:</source>
-        <translation>Necaurredzamas lietotnes:</translation>
+        <translation>Necaurspīdīgas lietotnes:</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="785"/>
@@ -560,12 +560,12 @@ izvēlnēm un paskaidrēm piešķir ēnu.</translation>
     <message>
         <location filename="../../kvantummanager.ui" line="1060"/>
         <source>Reduce window opacity by</source>
-        <translation>Samazināt loga necaurredzamību par</translation>
+        <translation>Samazināt loga necaurspīdību par</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="1106"/>
         <source>Reduce menu opacity by</source>
-        <translation>Samazināt izvēlnes necaurredzamību par</translation>
+        <translation>Samazināt izvēlnes necaurspīdību par</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="1144"/>
@@ -993,7 +993,7 @@ If disabled, see Compositing &amp; General Look → Transient scrollbars!</sourc
 
 Atzīmējot šo rūtiņu, bultiņas pēc iespējas tiek noņemtas.
 
-Ja atspējots, skatiet Kompozicionēšana un vispārējais izskats → Pārejošas ritjoslas!</translation>
+Ja atspējots, skatiet Kompozitēšana un vispārējais izskats → Pārejošas ritjoslas!</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="1698"/>
@@ -1157,7 +1157,7 @@ If disabled, see Compositing &amp; General Look → Transient scrollbars!</sourc
 
 Pēc noklusējuma ritjoslas tiek zīmētas ārpus skata rāmjiem.
 
-Ja atspējots, skatiet Kompozicionēšana un vispārējais izskats → Pārejošas ritjoslas!</translation>
+Ja atspējots, skatiet Kompozitēšana un vispārējais izskats → Pārejošas ritjoslas!</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="1941"/>
@@ -1347,14 +1347,14 @@ needed for this key to work.
 
 A negative value means that only the
 opacity of inactive windows is reduced.</source>
-        <translation>Tas samazinās loga necaurredzamību,
+        <translation>Tas samazinās loga necaurspīdību,
 ja iespējots logu caurspīdīgums.
 
 Šīs atslēgas darbībai caurspīdīgs SVG fons
 NAV vajadzīgs.
 
 Negatīva vērtība nozīmē, ka tiek samazināta
-tikai neaktīvo logu necaurredzamība.</translation>
+tikai neaktīvo logu necaurspīdība.</translation>
     </message>
     <message>
         <location filename="../../kvantummanager.ui" line="1787"/>
