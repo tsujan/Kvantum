@@ -1,6 +1,7 @@
 V1.1.10
 ---------
  * Applied LibreOffice's "SC_SpinBoxEditField" workaround to QML too.
+ * Added another workaround for a ridiculous behavior of QML spinboxes, that consult PM_DefaultFrameWidth for their heights instead of respecting CT_SpinBox.
 
 V1.1.9
 ---------

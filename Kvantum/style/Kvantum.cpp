@@ -13163,13 +13163,16 @@ int Style::pixelMetric(QStyle::PixelMetric metric, const QStyleOption *option, c
           return qMax(hMargin, pixelMetric(PM_MenuVMargin,option,widget));
       }
       const frame_spec fspec = getFrameSpec(KSL("GenericFrame"));
+      int res = qMax(qMax(fspec.top,fspec.bottom),qMax(fspec.left,fspec.right));
+      if (qstyleoption_cast<const QStyleOptionSpinBox*>(option))
+        res = qMax(res, 4); // Ridiculous but needed with QML, that does not respect CT_SpinBox!
       /* NOTE: There is an old RTL bug in Qt, due to which, some frames -- especially
                those inside splitters -- may be cut at the right with RTL. Unfortunately,
                here the layout direction may not be reported correctly. As a workaround,
                we could add a 1-px invisible frame and draw the real frame inside it at
                PE_Frame. However, the RTL left frame would still be positioned with a
                1-px offset. So, the width isn't increased by 1 px here. */
-      return qMax(qMax(fspec.top,fspec.bottom),qMax(fspec.left,fspec.right));
+      return res;
     }
 
     /* this isn't used by Kvantum but is set here for a rare case, where
