@@ -13162,22 +13162,30 @@ int Style::pixelMetric(QStyle::PixelMetric metric, const QStyleOption *option, c
                                          or, improbably, shadow and horizontal menu frames are both zero */
           return qMax(hMargin, pixelMetric(PM_MenuVMargin,option,widget));
       }
-      const frame_spec fspec = getFrameSpec(KSL("GenericFrame"));
-      int res = qMax(qMax(fspec.top,fspec.bottom),qMax(fspec.left,fspec.right));
+      /* Ridiculous but this is needed with QML, that doesn't respect CT_SpinBox for its height.
+         Also, see the warning at PM_SpinBoxFrameWidth. */
       if (qstyleoption_cast<const QStyleOptionSpinBox*>(option))
-        res = qMax(res, 4); // Ridiculous but needed with QML, that does not respect CT_SpinBox!
+        return pixelMetric(PM_SpinBoxFrameWidth,option,widget);
+      const frame_spec fspec = getFrameSpec(KSL("GenericFrame"));
       /* NOTE: There is an old RTL bug in Qt, due to which, some frames -- especially
                those inside splitters -- may be cut at the right with RTL. Unfortunately,
                here the layout direction may not be reported correctly. As a workaround,
                we could add a 1-px invisible frame and draw the real frame inside it at
                PE_Frame. However, the RTL left frame would still be positioned with a
                1-px offset. So, the width isn't increased by 1 px here. */
-      return res;
+      return qMax(qMax(fspec.top,fspec.bottom),qMax(fspec.left,fspec.right));
     }
 
-    /* this isn't used by Kvantum but is set here for a rare case, where
-       an intruding stylesheet gives a wrong size hint to a spinbox */
-    case PM_SpinBoxFrameWidth : return 4;
+    /* This is set here for QML (see PM_DefaultFrameWidth), as well as a rare case,
+       where an intruding stylesheet gives a wrong size hint to a spinbox. It isn't
+       used directly by Kvantum.
+       WARNING: QCommonStyle's PM_SpinBoxFrameWidth is calculated based on the style's
+                PM_DefaultFrameWidth. So the latter should not consult the former;
+                otherwise a crash will happen. This is a nasty, hidden Qt bug. */
+    case PM_SpinBoxFrameWidth : {
+      const frame_spec fspec = getFrameSpec(KSL("LineEdit"));
+      return qMax(4, qMax(fspec.top,fspec.bottom));
+    }
 
     case PM_ComboBoxFrameWidth : return 0;
 
